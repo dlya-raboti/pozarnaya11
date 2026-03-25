@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Пожарная охрана: история и современность | Викторина</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #fff0f0;
+            font-family: 'Segoe UI', 'Roboto', 'Oxygen', sans-serif;
+            color: #2c0f0f;
+            line-height: 1.4;
+            padding: 2rem 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            text-align: center;
+            background: linear-gradient(135deg, #b22222, #ff4d4d);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 2px 2px 8px rgba(180, 0, 0, 0.1);
+            margin-bottom: 0.5rem;
+        }
+
+        .subhead {
+            text-align: center;
+            color: #a51f1f;
+            border-bottom: 2px solid #ffcccc;
+            display: inline-block;
+            width: auto;
+            margin: 0 auto 2rem auto;
+            padding-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .info-section {
+            margin-bottom: 3.5rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.8rem;
+            margin-top: 1.5rem;
+        }
+
+        .info-card {
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 12px 24px -12px rgba(180, 0, 0, 0.2);
+            overflow: hidden;
+            transition: transform 0.2s ease, box-shadow 0.2s;
+            border-left: 6px solid #e32222;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px -12px rgba(190, 0, 0, 0.3);
+        }
+
+        .card-header {
+            background: #fdecec;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #ffc5c5;
+        }
+
+        .card-header h3 {
+            font-size: 1.6rem;
+            color: #b11;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .card-header h3::before {
+            content: "🔥";
+            font-size: 1.6rem;
+        }
+
+        .info-card p {
+            padding: 1.2rem 1.5rem 1.5rem;
+            color: #2e1a1a;
+            font-size: 1rem;
+            line-height: 1.45;
+        }
+
+        .quiz-section {
+            background: white;
+            border-radius: 36px;
+            box-shadow: 0 20px 35px -12px rgba(160, 0, 0, 0.25);
+            padding: 2rem 1.5rem;
+            margin-top: 1rem;
+            border: 1px solid #ffcbcb;
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid #e32222;
+            padding-bottom: 0.8rem;
+        }
+
+        .quiz-header h2 {
+            font-size: 2rem;
+            color: #b22222;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .score-badge {
+            background: #b22222;
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 60px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: inset 0 -1px 0 #ff8a8a, 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .question-card {
+            background: #fffafa;
+            margin-bottom: 1.8rem;
+            border-radius: 24px;
+            padding: 1.2rem 1.2rem;
+            box-shadow: 0 2px 8px rgba(220, 20, 60, 0.08);
+            border: 1px solid #ffe0e0;
+            text-align: left;
+        }
+
+        .question-text {
+            font-weight: 700;
+            font-size: 1.18rem;
+            margin-bottom: 1rem;
+            color: #6a1b1b;
+            text-align: left;
+        }
+
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        .opt-btn {
+            background: #fef4f4;
+            border: 2px solid #e6b3b3;
+            border-radius: 60px;
+            padding: 0.5rem 1.3rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.1s linear;
+            color: #4a1818;
+            font-family: inherit;
+            text-align: center;
+        }
+
+        .opt-btn:hover:not(.disabled-opt) {
+            background: #ffe0e0;
+            border-color: #cc5a5a;
+            transform: scale(0.98);
+        }
+
+        .opt-correct {
+            background: #2e7d32 !important;
+            border-color: #1b5e20 !important;
+            color: white !important;
+            font-weight: bold;
+            box-shadow: 0 2px 6px rgba(30, 100, 30, 0.4);
+        }
+
+        .opt-wrong {
+            background: #b22222 !important;
+            border-color: #6a0f0f !important;
+            color: white !important;
+            text-decoration: line-through;
+        }
+
+        .disabled-opt {
+            cursor: default;
+            pointer-events: none;
+        }
+
+        .highlight-correct {
+            background: #2e7d32 !important;
+            border-color: #1b5e20 !important;
+            color: white !important;
+            font-weight: bold;
+            box-shadow: 0 0 0 2px #ffcc88;
+        }
+
+        .reset-btn {
+            background: #b22222;
+            border: none;
+            color: white;
+            font-weight: bold;
+            font-size: 1.25rem;
+            padding: 0.9rem 2rem;
+            border-radius: 60px;
+            cursor: pointer;
+            margin-top: 2rem;
+            width: 100%;
+            max-width: 320px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            transition: 0.15s;
+            box-shadow: 0 4px 10px rgba(150,0,0,0.3);
+            font-family: inherit;
+            text-align: center;
+        }
+
+        .reset-btn:hover {
+            background: #8b1a1a;
+            transform: scale(0.98);
+        }
+
+        footer {
+            margin-top: 3rem;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #b46868;
+            border-top: 1px solid #ffcdcd;
+            padding-top: 1.5rem;
+        }
+
+        @media (max-width: 700px) {
+            body { padding: 1rem 0; }
+            .quiz-section { padding: 1.2rem; }
+            .opt-btn { padding: 0.4rem 1rem; font-size: 0.85rem; }
+            .question-text { font-size: 1rem; }
+            .card-header h3 { font-size: 1.3rem; }
+            .question-card { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🚒 ПОЖАРНАЯ ОХРАНА<br>история & современность</h1>
+    <div style="text-align: center; margin-bottom: 1.2rem;">
+        <span class="subhead">огненная стража России</span>
+    </div>
+
+    <!-- ИНФОРМАЦИОННЫЕ СТАТЬИ (отдельный блок) -->
+    <div class="info-section">
+        <div class="info-grid">
+            <div class="info-card">
+                <div class="card-header"><h3>Первая команда</h3></div>
+                <p>В XVII веке, в 1649 году, царь Алексей Михайлович подписал «Наказ о градском благочинии» — документ, заложивший основы профессиональной пожарной охраны в России. В Москве появились первые «огненные стражи» — прообраз современных пожарных частей.</p>
+            </div>
+            <div class="info-card">
+                <div class="card-header"><h3>Петровская реформа</h3></div>
+                <p>Император Пётр I в 1710-х годах создал регулярную пожарную охрану в Санкт-Петербурге. Он ввёл строгие правила: обязательные колодцы во дворах, запрет на соломенные крыши. Пожарные команды оснащались ручными насосами и баграми.</p>
+            </div>
+            <div class="info-card">
+                <div class="card-header"><h3>Красный цвет техники</h3></div>
+                <p>Красный цвет для пожарных машин закрепился ещё в начале XX века. Это самый заметный цвет в темноте и дыму, символизирующий опасность и скорость. Современные автоцистерны могут подавать воду на высоту до 100 метров.</p>
+            </div>
+            <div class="info-card">
+                <div class="card-header"><h3>Профилактика & надзор</h3></div>
+                <p>Федеральный государственный пожарный надзор следит за соблюдением правил безопасности. Сотрудники МЧС обучают население, проводят тренировки, устанавливают пожарные извещатели — «умные датчики дыма», которые спасают тысячи жизней ежегодно.</p>
+            </div>
+            <!-- Дополнительные карточки с интересными фактами -->
+            <div class="info-card">
+                <div class="card-header"><h3>Факт: первый пожарный насос</h3></div>
+                <p>В 1715 году Пётр I приобрёл в Голландии первые ручные пожарные насосы. Они позволяли подавать воду на высоту до 10 метров и стали настоящим прорывом в борьбе с огнём. К 1722 году в Санкт-Петербурге насчитывалось уже более 20 таких насосов.</p>
+            </div>
+            <div class="info-card">
+                <div class="card-header"><h3>Факт: огнестойкие здания</h3></div>
+                <p>После крупного пожара 1812 года в Москве было принято строить только каменные дома, а деревянные покрывать железом или черепицей. В 1835 году в России впервые утвердили обязательные противопожарные требования к городским зданиям.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ВИКТОРИНА (только вопросы и ответы) -->
+    <div class="quiz-section" id="quizSection">
+        <div class="quiz-header">
+            <h2><span>🧯</span> Знаешь ли ты историю МЧС?</h2>
+            <div class="score-badge" id="scoreDisplay">🔥 0 / 15</div>
+        </div>
+        <div id="questionsContainer"></div>
+        <button class="reset-btn" id="resetQuizBtn">🔄 Пройти тест заново</button>
+    </div>
+    <footer>
+        🔥 Знания спасают жизни! Нажми на вариант ответа — правильный станет зелёным, неправильный — красным.<br>
+        <span style="font-size:0.75rem;">После ответа на вопрос выбор блокируется. Кнопка внизу позволяет пройти тест заново.</span>
+    </footer>
+</div>
+
+<script>
+    // ========= ВОПРОСЫ С ОТВЕТАМИ ==========
+    const quizData = [
+        { text: "Как называлась первая профессиональная пожарная команда в России, созданная в XVII веке?",
+          options: ["A. Пожарная дружина.", "B. Огненная стража.", "C. Пожарная охрана.", "D. Пожарная команда."],
+          correct: "D. Пожарная команда." },
+        { text: "В каком году была создана первая государственная пожарная служба в России?",
+          options: ["A. 1649.", "B. 1722.", "C. 1803.", "D. 1918."],
+          correct: "A. 1649." },
+        { text: "Какой российский император издал указ о создании регулярной пожарной охраны в Санкт-Петербурге?",
+          options: ["A. Пётр I.", "B. Екатерина II.", "C. Александр I.", "D. Николай II."],
+          correct: "A. Пётр I." },
+        { text: "Какой цвет традиционно используется для окраски пожарных автомобилей?",
+          options: ["A. Красный.", "B. Жёлтый.", "C. Синий.", "D. Белый."],
+          correct: "A. Красный." },
+        { text: "Как называется устройство, предназначенное для тушения небольших возгораний в быту и на производстве?",
+          options: ["A. Гидрант.", "B. Огнетушитель.", "C. Шланг.", "D. Ведро."],
+          correct: "B. Огнетушитель." },
+        { text: "Какой номер телефона используется для вызова пожарной охраны в России?",
+          options: ["A. 01.", "B. 112.", "C. 02.", "D. 03."],
+          correct: "A. 01." },
+        { text: "Как называется специальное защитное снаряжение пожарного, включающее одежду, каску и сапоги?",
+          options: ["A. Униформа.", "B. Боевая одежда пожарного.", "C. Спецкостюм.", "D. Защитный комплект."],
+          correct: "B. Боевая одежда пожарного." },
+        { text: "Какой современный прибор используется для обнаружения дыма и оповещения о пожаре?",
+          options: ["A. Термометр.", "B. Датчик дыма (пожарный извещатель).", "C. Барометр.", "D. Осветительный прибор."],
+          correct: "B. Датчик дыма (пожарный извещатель)." },
+        { text: "Как называется часть пожарной охраны, которая занимается профилактикой пожаров и обучением населения?",
+          options: ["A. Пожарная инспекция.", "B. Пожарная профилактика.", "C. Пожарное обучение.", "D. Пожарный надзор."],
+          correct: "D. Пожарный надзор." },
+        { text: "Какой международный символ используется для обозначения пожарного оборудования и средств пожаротушения?",
+          options: ["A. Красный крест на белом фоне.", "B. Зелёный круг с белой буквой F.", "C. Красный квадрат с белой буквой F или изображением огнетушителя.", "D. Синий треугольник с изображением пламени."],
+          correct: "C. Красный квадрат с белой буквой F или изображением огнетушителя." },
+        { text: "Как называется ежегодный профессиональный праздник сотрудников пожарной охраны в России?",
+          options: ["A. День спасателя.", "B. День пожарной охраны", "C. День МЧС.", "D. День гражданской обороны."],
+          correct: "B. День пожарной охраны" },
+        { text: "Какой из перечисленных материалов не относится к горючим?",
+          options: ["A. Дерево.", "B. Бумага.", "C. Металл.", "D. Ткань."],
+          correct: "C. Металл." },
+        { text: "Как называется специальное место, где хранятся пожарные автомобили и оборудование?",
+          options: ["A. Пожарная часть.", "B. Пожарный склад.", "C. Пожарная станция.", "D. Пожарный пост."],
+          correct: "A. Пожарная часть." },
+        { text: "Какой современный вид транспорта часто используется для тушения пожаров в высотных зданиях?",
+          options: ["A. Пожарный поезд.", "B. Пожарный вертолёт.", "C. Пожарный катер.", "D. Пожарный автобус."],
+          correct: "B. Пожарный вертолёт." },
+        { text: "Как называется добровольное объединение граждан, помогающее профессиональным пожарным в профилактике и тушении пожаров?",
+          options: ["A. Добровольная пожарная дружина.", "B. Пожарный отряд.", "C. Общество спасения.", "D. Пожарная бригада."],
+          correct: "A. Добровольная пожарная дружина." }
+    ];
+
+    let quizState = [];
+    const totalQuestions = quizData.length;
+
+    function initState() {
+        quizState = [];
+        for (let i = 0; i < totalQuestions; i++) {
+            quizState.push({
+                locked: false,
+                selectedAnswer: null,
+                correctAnswerText: quizData[i].correct
+            });
+        }
+    }
+
+    function updateScoreDisplay() {
+        let correctCount = 0;
+        for (let i = 0; i < totalQuestions; i++) {
+            const state = quizState[i];
+            if (state.locked && state.selectedAnswer === quizData[i].correct) {
+                correctCount++;
+            }
+        }
+        const scoreSpan = document.getElementById('scoreDisplay');
+        if (scoreSpan) scoreSpan.innerText = `🔥 ${correctCount} / ${totalQuestions}`;
+    }
+
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    function renderQuiz() {
+        const container = document.getElementById('questionsContainer');
+        if (!container) return;
+        let html = '';
+        for (let i = 0; i < totalQuestions; i++) {
+            const q = quizData[i];
+            const state = quizState[i];
+            const isLocked = state.locked;
+            const selected = state.selectedAnswer;
+            const correctAns = state.correctAnswerText;
+
+            html += `<div class="question-card" data-qidx="${i}">
+                        <div class="question-text">${i+1}. ${escapeHtml(q.text)}</div>
+                        <div class="options">`;
+            for (let opt of q.options) {
+                let additionalClass = '';
+                if (isLocked) {
+                    if (selected === opt) {
+                        if (opt === correctAns) additionalClass = 'opt-correct';
+                        else additionalClass = 'opt-wrong';
+                    }
+                    // Если ответ уже выбран и он неправильный, показываем правильный вариант зелёным
+                    if (selected !== correctAns && opt === correctAns && isLocked) {
+                        additionalClass = 'highlight-correct';
+                    }
+                }
+                const disabledClass = isLocked ? 'disabled-opt' : '';
+                html += `<button class="opt-btn ${disabledClass} ${additionalClass}" data-qidx="${i}" data-opt="${escapeHtml(opt)}">${escapeHtml(opt)}</button>`;
+            }
+            html += `</div></div>`;
+        }
+        container.innerHTML = html;
+        updateScoreDisplay();
+
+        document.querySelectorAll('.opt-btn').forEach(btn => {
+            btn.removeEventListener('click', optionClickHandler);
+            btn.addEventListener('click', optionClickHandler);
+        });
+    }
+
+    function optionClickHandler(e) {
+        const btn = e.currentTarget;
+        if (btn.classList.contains('disabled-opt')) return;
+
+        const qidx = parseInt(btn.getAttribute('data-qidx'));
+        const selectedAnswerText = btn.getAttribute('data-opt');
+        if (isNaN(qidx)) return;
+
+        const state = quizState[qidx];
+        if (state.locked) return;
+
+        state.locked = true;
+        state.selectedAnswer = selectedAnswerText;
+
+        renderQuiz();
+    }
+
+    function resetQuiz() {
+        initState();
+        renderQuiz();
+        const quizSection = document.getElementById('quizSection');
+        if (quizSection) {
+            quizSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
+
+    initState();
+    renderQuiz();
+
+    const resetBtn = document.getElementById('resetQuizBtn');
+    if (resetBtn) resetBtn.addEventListener('click', resetQuiz);
+</script>
+</body>
+</html>
